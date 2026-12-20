@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_pokemon
+    description: Limpieza inicial del catálogo de PokeAPI.
+    columns:
+      - name: pokemon_name
+        data_tests: [not_null]
+      - name: pokemon_url
+        data_tests: [not_null]
+  - name: stg_github_repositories
+    description: Tipificación y normalización del origen GitHub.
+    columns:
+      - name: repo_id
+        data_tests: [not_null]
+  - name: int_repo_current
+    description: Consolida un registro por repositorio y extrae el propietario.
+    columns:
+      - name: repo_id
+        data_tests: [unique, not_null]
+  - name: obt_repo_analysis
+    description: OBT de repositorios, coherente con el diseño de clase 4.
+    columns:
+      - name: repo_id
+        data_tests: [unique, not_null]
+  - name: mart_repo_owner_language
+    description: Resumen por propietario y lenguaje de repositorios públicos no archivados.
+    columns:
+      - name: repository_count
+        data_tests: [not_null]
+  - name: mart_pokemon_catalog
+    description: Catálogo de Pokémon agrupado por nombre y URL.
+    columns:
+      - name: pokemon_name
+        data_tests: [not_null]
+      - name: pokemon_url
+        data_tests: [not_null]

@@ -1,0 +1,8 @@
+derlis_clase5:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:{{ env_var('DBT_MOTHERDUCK_DATABASE', 'maestria_ia') }}?motherduck_token={{ env_var('DBT_ENV_SECRET_MOTHERDUCK_TOKEN') }}"
+      schema: derlis_clase5
+      threads: 2

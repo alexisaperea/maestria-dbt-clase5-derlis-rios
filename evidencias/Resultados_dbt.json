@@ -1,0 +1,82 @@
+﻿[
+    {
+        "unique_id":  "model.derlis_clase5.stg_github_repositories",
+        "status":  "success",
+        "execution_time":  1.3893959522247314
+    },
+    {
+        "unique_id":  "model.derlis_clase5.stg_pokemon",
+        "status":  "success",
+        "execution_time":  1.3909294605255127
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_stg_github_repositories_repo_id.dadd9f6f69",
+        "status":  "pass",
+        "execution_time":  0.743239164352417
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_stg_pokemon_pokemon_name.36f54a031e",
+        "status":  "pass",
+        "execution_time":  0.8716244697570801
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_stg_pokemon_pokemon_url.5de58b8a47",
+        "status":  "pass",
+        "execution_time":  0.43382811546325684
+    },
+    {
+        "unique_id":  "model.derlis_clase5.int_repo_current",
+        "status":  "success",
+        "execution_time":  1.1978538036346436
+    },
+    {
+        "unique_id":  "model.derlis_clase5.mart_pokemon_catalog",
+        "status":  "success",
+        "execution_time":  1.5562310218811035
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_int_repo_current_repo_id.046eb1d4a6",
+        "status":  "pass",
+        "execution_time":  0.8631491661071777
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_mart_pokemon_catalog_pokemon_name.bcfd23b944",
+        "status":  "pass",
+        "execution_time":  0.4493539333343506
+    },
+    {
+        "unique_id":  "test.derlis_clase5.unique_int_repo_current_repo_id.6f3695424c",
+        "status":  "pass",
+        "execution_time":  0.6709518432617188
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_mart_pokemon_catalog_pokemon_url.a9bb3fb48f",
+        "status":  "pass",
+        "execution_time":  0.5144352912902832
+    },
+    {
+        "unique_id":  "model.derlis_clase5.obt_repo_analysis",
+        "status":  "success",
+        "execution_time":  1.241842269897461
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_obt_repo_analysis_repo_id.e6f95b3c4d",
+        "status":  "pass",
+        "execution_time":  0.59405517578125
+    },
+    {
+        "unique_id":  "test.derlis_clase5.unique_obt_repo_analysis_repo_id.93a75e573f",
+        "status":  "pass",
+        "execution_time":  0.5968449115753174
+    },
+    {
+        "unique_id":  "model.derlis_clase5.mart_repo_owner_language",
+        "status":  "success",
+        "execution_time":  1.1872143745422363
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_mart_repo_owner_language_repository_count.ba8ed42de2",
+        "status":  "pass",
+        "execution_time":  0.6050765514373779
+    }
+]

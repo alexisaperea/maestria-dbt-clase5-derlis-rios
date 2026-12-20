@@ -1,0 +1,15 @@
+name: 'derlis_clase5'
+version: '1.0.0'
+config-version: 2
+profile: 'derlis_clase5'
+model-paths: ['models']
+macro-paths: ['macros']
+clean-targets: ['target', 'dbt_packages']
+models:
+  derlis_clase5:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: pokemon_airbyte
+    database: "{{ env_var('DBT_SOURCE_DATABASE', 'maestria_ia') }}"
+    schema: "{{ env_var('DBT_SOURCE_SCHEMA', 'main') }}"
+    description: Datos de PokeAPI extraídos previamente con Airbyte.
+    tables:
+      - name: pokemon_raw
+        identifier: "{{ env_var('DBT_POKEMON_TABLE', '_pokeapi_maestria') }}"
+  - name: github_airbyte
+    database: "{{ env_var('DBT_SOURCE_DATABASE', 'maestria_ia') }}"
+    schema: "{{ env_var('DBT_SOURCE_SCHEMA', 'main') }}"
+    description: Repositorios de GitHub extraídos previamente con Airbyte.
+    tables:
+      - name: repositories_raw
+        identifier: "{{ env_var('DBT_GITHUB_TABLE', 'repositories') }}"
