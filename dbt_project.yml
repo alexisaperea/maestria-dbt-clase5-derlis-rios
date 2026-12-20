@@ -4,6 +4,7 @@ config-version: 2
 profile: 'derlis_clase5'
 model-paths: ['models']
 macro-paths: ['macros']
+test-paths: ['tests']
 clean-targets: ['target', 'dbt_packages']
 models:
   derlis_clase5:

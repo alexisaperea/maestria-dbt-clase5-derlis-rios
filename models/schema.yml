@@ -1,36 +1,141 @@
 version: 2
 models:
-  - name: stg_pokemon
-    description: Limpieza inicial del catálogo de PokeAPI.
-    columns:
-      - name: pokemon_name
-        data_tests: [not_null]
-      - name: pokemon_url
-        data_tests: [not_null]
-  - name: stg_github_repositories
-    description: Tipificación y normalización del origen GitHub.
-    columns:
-      - name: repo_id
-        data_tests: [not_null]
-  - name: int_repo_current
-    description: Consolida un registro por repositorio y extrae el propietario.
-    columns:
-      - name: repo_id
-        data_tests: [unique, not_null]
-  - name: obt_repo_analysis
-    description: OBT de repositorios, coherente con el diseño de clase 4.
-    columns:
-      - name: repo_id
-        data_tests: [unique, not_null]
-  - name: mart_repo_owner_language
-    description: Resumen por propietario y lenguaje de repositorios públicos no archivados.
-    columns:
-      - name: repository_count
-        data_tests: [not_null]
-  - name: mart_pokemon_catalog
-    description: Catálogo de Pokémon agrupado por nombre y URL.
-    columns:
-      - name: pokemon_name
-        data_tests: [not_null]
-      - name: pokemon_url
-        data_tests: [not_null]
+- name: stg_pokemon
+  description: Limpia y estandariza la fuente PokeAPI de Airbyte, sin unirla con GitHub.
+  columns:
+  - name: pokemon_name
+    description: Nombre normalizado a minúsculas y sin espacios periféricos.
+    data_tests:
+    - not_null
+  - name: pokemon_url
+    description: URL del recurso en PokeAPI.
+    data_tests:
+    - not_null
+  - name: record_id
+    description: Identificador técnico del registro extraído por Airbyte.
+- name: stg_github_repositories
+  description: Tipifica los atributos de los repositorios y conserva metadatos para consolidación.
+  columns:
+  - name: repo_id
+    description: Identificador numérico del repositorio en GitHub. Define el grano de la OBT.
+    data_tests:
+    - not_null
+  - name: repo_name
+    description: Nombre del repositorio; se eliminan espacios periféricos.
+  - name: repo_url
+    description: URL del repositorio registrada por la fuente GitHub.
+  - name: owner_json
+    description: Objeto JSON que contiene los atributos del propietario.
+  - name: language_name
+    description: Lenguaje principal reportado por GitHub; nulo si no está informado.
+  - name: is_private
+    description: Indicador booleano de privacidad; nulo si no está informado.
+  - name: is_archived
+    description: Indicador booleano de repositorio archivado.
+  - name: is_fork
+    description: Indicador booleano de repositorio derivado de otro.
+  - name: forks_count
+    description: Cantidad reportada de forks; un valor informado no puede ser negativo.
+  - name: size_reported
+    description: Tamaño reportado por GitHub, conservado sin conversión de unidad.
+  - name: source_updated_at
+    description: Marca temporal de última actualización informada por GitHub.
+  - name: extracted_at
+    description: Marca temporal de extracción de Airbyte cuando está disponible; nula si no existe.
+- name: int_repo_current
+  description: Consolida una fila por identificador. Prioriza la fecha de extracción y, si no está disponible, la
+    de actualización.
+  columns:
+  - name: repo_id
+    description: Identificador numérico del repositorio en GitHub. Define el grano de la OBT.
+    data_tests:
+    - unique
+    - not_null
+  - name: repo_name
+    description: Nombre del repositorio; se eliminan espacios periféricos.
+  - name: repo_url
+    description: URL del repositorio registrada por la fuente GitHub.
+  - name: owner_login
+    description: Nombre de usuario u organización, extraído del objeto owner.
+  - name: language_name
+    description: Lenguaje principal reportado por GitHub; nulo si no está informado.
+  - name: is_private
+    description: Indicador booleano de privacidad; nulo si no está informado.
+  - name: is_archived
+    description: Indicador booleano de repositorio archivado.
+  - name: is_fork
+    description: Indicador booleano de repositorio derivado de otro.
+  - name: forks_count
+    description: Cantidad reportada de forks; un valor informado no puede ser negativo.
+  - name: size_reported
+    description: Tamaño reportado por GitHub, conservado sin conversión de unidad.
+- name: obt_repo_analysis
+  description: 'One Big Table: una fila por repositorio, con atributos analíticos normalizados.'
+  data_tests:
+  - dbt_expectations.expect_table_row_count_to_be_between:
+      arguments:
+        min_value: 1
+  columns:
+  - name: repo_id
+    description: Identificador numérico del repositorio en GitHub. Define el grano de la OBT.
+    data_tests:
+    - unique
+    - not_null
+  - name: repo_name
+    description: Nombre del repositorio; se eliminan espacios periféricos.
+  - name: repo_url
+    description: URL del repositorio registrada por la fuente GitHub.
+  - name: owner_login
+    description: Nombre de usuario u organización, extraído del objeto owner.
+  - name: language_name
+    description: Lenguaje principal reportado por GitHub; nulo si no está informado.
+  - name: is_private
+    description: Indicador booleano de privacidad; nulo si no está informado.
+  - name: is_archived
+    description: Indicador booleano de repositorio archivado.
+  - name: is_fork
+    description: Indicador booleano de repositorio derivado de otro.
+  - name: forks_count
+    description: Cantidad reportada de forks; un valor informado no puede ser negativo.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+          row_condition: forks_count is not null
+  - name: size_reported
+    description: Tamaño reportado por GitHub, conservado sin conversión de unidad.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+          row_condition: size_reported is not null
+- name: mart_repo_owner_language
+  description: Resume los repositorios públicos no archivados por propietario y lenguaje.
+  columns:
+  - name: owner_login
+    description: Propietario o etiqueta Sin propietario informado.
+  - name: language_name
+    description: Lenguaje o etiqueta Sin lenguaje informado.
+  - name: repository_count
+    description: Cantidad de repositorios del grupo.
+    data_tests:
+    - not_null
+  - name: total_forks
+    description: Suma de forks informados para los repositorios del grupo.
+- name: mart_pokemon_catalog
+  description: Catálogo de PokeAPI agrupado por nombre y URL, con el total de registros de la fuente por cada grupo.
+  columns:
+  - name: pokemon_name
+    description: Nombre normalizado de Pokémon.
+    data_tests:
+    - not_null
+  - name: pokemon_url
+    description: URL que identifica el recurso del catálogo.
+    data_tests:
+    - not_null
+  - name: source_record_count
+    description: Número de registros de staging que integran el grupo.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 1

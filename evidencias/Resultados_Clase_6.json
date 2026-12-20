@@ -1,0 +1,112 @@
+[
+    {
+        "unique_id":  "model.derlis_clase5.stg_github_repositories",
+        "status":  "success",
+        "execution_time":  2.1324057579040527
+    },
+    {
+        "unique_id":  "model.derlis_clase5.stg_pokemon",
+        "status":  "success",
+        "execution_time":  2.1334068775177
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_stg_pokemon_pokemon_name.36f54a031e",
+        "status":  "pass",
+        "execution_time":  0.6433353424072266
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_stg_github_repositories_repo_id.dadd9f6f69",
+        "status":  "pass",
+        "execution_time":  0.6778512001037598
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_stg_pokemon_pokemon_url.5de58b8a47",
+        "status":  "pass",
+        "execution_time":  0.45923280715942383
+    },
+    {
+        "unique_id":  "model.derlis_clase5.int_repo_current",
+        "status":  "success",
+        "execution_time":  1.524012804031372
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_int_repo_current_repo_id.046eb1d4a6",
+        "status":  "pass",
+        "execution_time":  0.7048153877258301
+    },
+    {
+        "unique_id":  "model.derlis_clase5.mart_pokemon_catalog",
+        "status":  "success",
+        "execution_time":  1.77264404296875
+    },
+    {
+        "unique_id":  "test.derlis_clase5.unique_int_repo_current_repo_id.6f3695424c",
+        "status":  "pass",
+        "execution_time":  0.49596476554870605
+    },
+    {
+        "unique_id":  "test.derlis_clase5.assert_pokemon_catalog_reconciles",
+        "status":  "pass",
+        "execution_time":  0.49797582626342773
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_mart_pokemon_catalog_pokemon_name.bcfd23b944",
+        "status":  "pass",
+        "execution_time":  0.4609050750732422
+    },
+    {
+        "unique_id":  "test.derlis_clase5.dbt_expectations_expect_column_values_to_be_between_mart_pokemon_catalog_source_record_count__1.19361ea6e2",
+        "status":  "pass",
+        "execution_time":  0.492415189743042
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_mart_pokemon_catalog_pokemon_url.a9bb3fb48f",
+        "status":  "pass",
+        "execution_time":  0.5072531700134277
+    },
+    {
+        "unique_id":  "model.derlis_clase5.obt_repo_analysis",
+        "status":  "success",
+        "execution_time":  1.69429349899292
+    },
+    {
+        "unique_id":  "test.derlis_clase5.dbt_expectations_expect_column_values_to_be_between_obt_repo_analysis_forks_count__0__forks_count_is_not_null.0fed4edff9",
+        "status":  "pass",
+        "execution_time":  0.45799756050109863
+    },
+    {
+        "unique_id":  "test.derlis_clase5.dbt_expectations_expect_column_values_to_be_between_obt_repo_analysis_size_reported__0__size_reported_is_not_null.22f6425ea1",
+        "status":  "pass",
+        "execution_time":  0.4677278995513916
+    },
+    {
+        "unique_id":  "test.derlis_clase5.dbt_expectations_expect_table_row_count_to_be_between_obt_repo_analysis_1.d0d4d03449",
+        "status":  "pass",
+        "execution_time":  0.49004578590393066
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_obt_repo_analysis_repo_id.e6f95b3c4d",
+        "status":  "pass",
+        "execution_time":  0.4659297466278076
+    },
+    {
+        "unique_id":  "test.derlis_clase5.unique_obt_repo_analysis_repo_id.93a75e573f",
+        "status":  "pass",
+        "execution_time":  0.4949045181274414
+    },
+    {
+        "unique_id":  "model.derlis_clase5.mart_repo_owner_language",
+        "status":  "success",
+        "execution_time":  1.7261295318603516
+    },
+    {
+        "unique_id":  "test.derlis_clase5.not_null_mart_repo_owner_language_repository_count.ba8ed42de2",
+        "status":  "pass",
+        "execution_time":  0.4860050678253174
+    },
+    {
+        "unique_id":  "test.derlis_clase5.assert_repo_mart_matches_obt",
+        "status":  "pass",
+        "execution_time":  0.5020961761474609
+    }
+]

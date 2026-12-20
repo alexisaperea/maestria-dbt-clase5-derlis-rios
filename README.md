@@ -1,34 +1,34 @@
-﻿# Clase 5 Â· Proyecto dbt de modelado analÃ­tico
+# Clases 5 y 6 · Proyecto dbt de modelado y calidad de datos
 
-**Base de trabajo para Derlis RÃ­os** â€” MaestrÃ­a en Inteligencia Artificial y AnÃ¡lisis de Datos.
+**Práctica para Derlis Ríos, con apoyo técnico de César Ferreira** — Maestría en Inteligencia Artificial y Análisis de Datos.
 
-## PropÃ³sito
+## Propósito
 Transformar las dos fuentes cargadas con Airbyte usando dbt y MotherDuck. El
-diseÃ±o de GitHub desarrolla la OBT planteada en la Clase 4. PokeAPI tiene su
-propia salida analÃ­tica, pues no existe una relaciÃ³n de negocio demostrada
+diseño de GitHub desarrolla la OBT planteada en la Clase 4. PokeAPI tiene su
+propia salida analítica, pues no existe una relación de negocio demostrada
 entre ambas fuentes.
 
 ## Capas
-| Capa | Modelo | FunciÃ³n |
+| Capa | Modelo | Función |
 | --- | --- | --- |
-| Staging | stg_pokemon | Normalizar nombre y URL de PokÃ©mon. |
+| Staging | stg_pokemon | Normalizar nombre y URL de Pokémon. |
 | Staging | stg_github_repositories | Limpiar y tipificar repositorios. |
 | Intermediate | int_repo_current | Extraer propietario y consolidar por ID. |
 | Mart | obt_repo_analysis | Una fila por repositorio. |
-| Mart | mart_repo_owner_language | Repositorios pÃºblicos no archivados por propietario y lenguaje. |
-| Mart | mart_pokemon_catalog | CatÃ¡logo de PokÃ©mon sin cruces artificiales con GitHub. |
+| Mart | mart_repo_owner_language | Repositorios públicos no archivados por propietario y lenguaje. |
+| Mart | mart_pokemon_catalog | Catálogo de Pokémon sin cruces artificiales con GitHub. |
 
 Fuentes esperadas por defecto: `maestria_ia.main._pokeapi_maestria` y
 `maestria_ia.main.repositories`. Ajustar los nombres a las tablas y columnas
 que Derlis tenga realmente en su cuenta; no se requiere sincronizar de nuevo si
 ya existen datos propios con el mismo esquema. La columna opcional
-`_airbyte_extracted_at` se utiliza si existe; si no, la deduplicaciÃ³n usa
-`updated_at`. Las filas sin identificador de repositorio requieren revisiÃ³n
-(las pruebas staging lo seÃ±alarÃ¡n). Los resultados se materializan en el
+`_airbyte_extracted_at` se utiliza si existe; si no, la deduplicación usa
+`updated_at`. Las filas sin identificador de repositorio requieren revisión
+(las pruebas staging lo señalarán). Los resultados se materializan en el
 esquema separado `derlis_clase5`, no se actualizan las tablas de origen.
 
-## EjecuciÃ³n en Windows (PowerShell)
-Abrir PowerShell en la carpeta extraÃ­da. Antes de comenzar, confirmar que Derlis
+## Ejecución en Windows (PowerShell)
+Abrir PowerShell en la carpeta extraída. Antes de comenzar, confirmar que Derlis
 dispone de las dos extracciones de Airbyte, permisos de lectura y permiso de
 escritura en la base de destino de MotherDuck.
 
@@ -61,46 +61,63 @@ try {
     $secret.Dispose()
 }
 
-# 4. Verificar conexiÃ³n, construir modelos y probar
+# 4. Verificar conexión, construir modelos y probar
 $dbt = ".\.venv\Scripts\dbt.exe"
+& $dbt deps --profiles-dir .
+if ($LASTEXITCODE -ne 0) { throw "Revisar instalacion de dependencias." }
 & $dbt debug --profiles-dir .
-if ($LASTEXITCODE -ne 0) { throw "Revisar la conexiÃ³n." }
+if ($LASTEXITCODE -ne 0) { throw "Revisar la conexión." }
 & $dbt build --profiles-dir .
 if ($LASTEXITCODE -ne 0) { throw "Revisar los modelos y pruebas." }
 & $dbt docs generate --profiles-dir .
-if ($LASTEXITCODE -ne 0) { throw "Revisar generaciÃ³n de docs." }
+if ($LASTEXITCODE -ne 0) { throw "Revisar generación de docs." }
 & $dbt docs serve --profiles-dir . --port 8088
 ```
 
 En el navegador abierto por dbt docs, visualizar el DAG completo y capturarlo
 con Windows + Shift + S. Guardar la imagen en `evidencias/DAG_Clase_5.png`.
-Cerrar el servidor con Ctrl+C; luego eliminar el secreto de la sesiÃ³n con:
+Cerrar el servidor con Ctrl+C; luego eliminar el secreto de la sesión con:
 
 ```powershell
 Remove-Item Env:DBT_ENV_SECRET_MOTHERDUCK_TOKEN -ErrorAction SilentlyContinue
 ```
 
-## Ejemplo de consulta analÃ­tica
+## Ejemplo de consulta analítica
 ```sql
 select owner_login, language_name, repository_count, total_forks
 from derlis_clase5.mart_repo_owner_language
 order by repository_count desc;
 ```
 
-## PublicaciÃ³n y entrega
-Crear un repositorio nuevo en la cuenta GitHub de Derlis y publicar este
-proyecto revisado junto a su captura. No publicar secretos, archivos de conexiÃ³n
+## Publicación y entrega
+Repositorio separado alojado en la cuenta GitHub de César Ferreira, con su apoyo técnico. La modalidad de entrega queda sujeta a la autorización del docente. No publicar secretos, archivos de conexión
 reales, datos crudos, logs ni `.venv`. Revisar `git status` antes del commit.
-Entregar el enlace del repositorio al docente por la vÃ­a autorizada.
+Entregar el enlace del repositorio al docente por la vía autorizada.
 
-**Estado de validacion:** ejecucion completada exitosamente.
+## Clase 5: validación registrada
 
-- 2 fuentes de datos.
-- 6 modelos dbt.
-- 10 pruebas aprobadas.
-- 16 operaciones exitosas.
-- 0 errores.
-- DAG generado mediante dbt docs.
+La ejecución de la Clase 5 se realizó en el entorno de César Ferreira, usando
+el esquema independiente `derlis_clase5`: 6 modelos y 10 pruebas aprobadas
+(16 operaciones, sin errores). La evidencia original se conserva en
+[`DAG_Clase_5.png`](evidencias/DAG_Clase_5.png) y
+[`Resultados_dbt.json`](evidencias/Resultados_dbt.json).
 
-Ejecucion realizada en el entorno de Cesar Ferreira,
-utilizando un esquema independiente: derlis_clase5.
+## Clase 6: ampliación de calidad
+
+Se incorpora `metaplane/dbt_expectations` (0.10.9), instalado con `dbt deps`.
+El proyecto conserva los 10 tests genéricos de dbt y agrega 4 expectativas
+y 2 tests SQL singulares. Las descripciones abarcan todos los modelos y sus
+columnas mediante `models/schema.yml`.
+
+| Tipo | Validación |
+| --- | --- |
+| Genérico | NOT NULL y unicidad en identificadores y campos esenciales (10 tests). |
+| Expectativa | OBT con al menos un registro. |
+| Expectativa | Cantidad de forks no negativa cuando se informa. |
+| Expectativa | Tamaño reportado no negativo cuando se informa. |
+| Expectativa | Cada grupo del catálogo Pokémon representa al menos un registro. |
+| Singular | Reconcilia cantidad y total de forks por propietario/lenguaje con la OBT. |
+| Singular | Reconcilia los conteos por nombre y URL de PokeAPI con staging. |
+
+Los tests singulares devuelven filas únicamente si detectan diferencias.
+Validacion completada: 6 modelos, 16 tests aprobados, 22 operaciones exitosas y 0 errores. DAG generado y evidencias registradas.
